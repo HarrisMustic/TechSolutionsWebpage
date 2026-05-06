@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harris Mustic | Software Automation & Web Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">Harris Mustic</div>
+
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <section class="hero-content">
+            <p class="eyebrow">Software Automation & Web Solutions</p>
+
+            <h1>Custom Websites, Automation Tools, and Technical Solutions</h1>
+
+            <p>
+                Helping businesses and individuals streamline workflows, build professional web platforms,
+                fix technical problems, and turn ideas into working software.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="btn" href="#contact">Request a Quote</a>
+                <a class="btn secondary" href="#services">View Services</a>
+                <a class="btn secondary" href="#portfolio">View Portfolio</a>
+            </div>
+        </section>
+    </header>
+
+    <main>
+        <section id="services" class="section">
+            <h2>Services</h2>
+            <p class="section-intro">
+                I offer practical software, automation, web, and infrastructure support for businesses,
+                professionals, students, and technical teams.
+            </p>
+
+            <div class="cards">
+                {% for service in services %}
+                <div class="card">
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="pricing" class="section light">
+            <h2>Pricing</h2>
+            <p class="section-intro">
+                Simple starting prices. Final pricing depends on project scope, complexity, timeline, and integrations.
+            </p>
+
+            <div class="cards">
+                {% for item in pricing %}
+                <div class="card pricing-card">
+                    <h3>{{ item.title }}</h3>
+                    <div class="price">{{ item.price }}</div>
+                    <p>{{ item.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="portfolio" class="section">
+            <h2>Portfolio</h2>
+            <p class="section-intro">
+                Examples of the type of technical work I can bring to client projects.
+            </p>
+
+            <div class="cards">
+                {% for project in portfolio %}
+                <div class="card">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <h2>About</h2>
+
+            <div class="about-box">
+                <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Harris Mustic profile photo">
+
+                <div>
+                    <h3>Harris Mustic</h3>
+
+                    <p>
+                        I’m a software developer with experience in data integration, process automation,
+                        backend systems, DevOps, and enterprise application development.
+                    </p>
+
+                    <p>
+                        My background includes automation and infrastructure work at Intel, along with healthcare
+                        workflow automation, ETL pipelines, APIs, and internal software tools for Donor Network of Arizona.
+                    </p>
+
+                    <p>
+                        I help businesses build reliable websites, automate manual processes, improve technical workflows,
+                        and solve software problems with practical, maintainable solutions.
+                    </p>
+
+                    <div class="skills">
+                        <span>Python</span>
+                        <span>C#</span>
+                        <span>.NET Core</span>
+                        <span>Flask</span>
+                        <span>React</span>
+                        <span>SQL Server</span>
+                        <span>Docker</span>
+                        <span>Jenkins</span>
+                        <span>Azure</span>
+                        <span>DevOps</span>
+                        <span>APIs</span>
+                        <span>Automation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>Start Your Project</h2>
+            <p class="section-intro">
+                Tell me what you need help with. I’ll review your request and follow up with next steps.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/contact">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Your name">
+
+                <label>Email</label>
+                <input type="email" name="email" placeholder="your@email.com">
+
+                <label>Service Needed</label>
+                <select name="service">
+                    <option value="">Select a service</option>
+                    <option value="Business Website Development">Business Website Development</option>
+                    <option value="Automation Engineering">Automation Engineering</option>
+                    <option value="Data Integration & ETL">Data Integration & ETL</option>
+                    <option value="Technical Support & Debugging">Technical Support & Debugging</option>
+                    <option value="DevOps & Infrastructure">DevOps & Infrastructure</option>
+                    <option value="Custom Software Tools">Custom Software Tools</option>
+                </select>
+
+                <label>Project Details</label>
+                <textarea name="message" rows="6" placeholder="Describe your project, problem, website idea, automation need, or technical issue..."></textarea>
+
+                <button type="submit">Send Request</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Harris Mustic. Software Automation & Web Solutions.</p>
+    </footer>
+</body>
+</html>
